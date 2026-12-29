@@ -95,7 +95,15 @@ echo "$second" | grep -qiE 'already|exists|taken|CONFLICT' || { echo "a fresh ka
 
 # The crawler reaches chrome over its own address, not localhost, which resolved to ::1. karakeep
 # logs a failed connection and nothing on success, so wait out a few retries and look for none.
-until docker logs smoke-karakeep 2>&1 | grep -q 'Successfully resolved IP address'; do sleep 2; done
+for i in $(seq 1 60); do
+  if docker logs smoke-karakeep 2>&1 | grep -q 'Successfully resolved IP address'; then break; fi
+  if [ "$i" = 60 ]; then
+    echo "karakeep never found chrome; chrome is $(docker inspect -f '{{.State.Status}} (exit {{.State.ExitCode}})' smoke-chrome) and says:" >&2
+    docker logs smoke-chrome 2>&1 | tail -30 >&2
+    exit 1
+  fi
+  sleep 2
+done
 sleep 15
 if docker logs smoke-karakeep 2>&1 | grep -q 'Failed to connect to the browser'; then
   docker logs smoke-karakeep 2>&1 | grep -m3 'browser' >&2

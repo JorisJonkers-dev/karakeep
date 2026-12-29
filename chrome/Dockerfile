@@ -1,4 +1,4 @@
-FROM ghcr.io/karakeep-app/karakeep-chrome:release@sha256:5b19bbb160e9ff60681a3abd97e1c4ec9f64212301410de658c3900ab7ef31e7
+FROM ghcr.io/karakeep-app/karakeep-chrome:release@sha256:262d67285177e3cb00dd3746a5eb863330847f4826fb1888624396eeea6a78fc
 
 COPY chrome-start /usr/local/bin/chrome-start
 ENV HOME=/tmp
