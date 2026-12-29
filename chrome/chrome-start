@@ -1,6 +1,7 @@
 #!/bin/sh
-# Upstream's run.sh with the flags the old path passed as arguments, which the Project cannot.
-exec /headless-shell/run.sh \
+# Upstream's entrypoint with the flags the old path passed as arguments, which the Project cannot. tini runs first, as in
+# upstream's image: Chrome does not reap orphaned processes.
+exec /usr/bin/tini -s -- /usr/local/bin/chrome-entrypoint.sh \
   --disable-gpu \
   --disable-dev-shm-usage \
   --hide-scrollbars \
