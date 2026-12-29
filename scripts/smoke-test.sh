@@ -69,11 +69,13 @@ start_karakeep() {
   return 1
 }
 
-# signup prints the tRPC response to creating smoke@example.com.
+# signup prints better-auth's response to creating smoke@example.com. It checks the origin of a fetch, so
+# the call names the one karakeep serves.
 signup() {
   docker exec smoke-karakeep node -e "
-    fetch('http://127.0.0.1:3000/api/trpc/users.create', {method: 'POST', headers: {'content-type': 'application/json'},
-      body: JSON.stringify({json: {name: 'smoke', email: 'smoke@example.com', password: 'smoke-password-1', confirmPassword: 'smoke-password-1'}})})
+    fetch('http://127.0.0.1:3000/api/auth/sign-up/email', {method: 'POST',
+      headers: {'content-type': 'application/json', origin: 'http://localhost:3000'},
+      body: JSON.stringify({name: 'smoke', email: 'smoke@example.com', password: 'smoke-password-1'})})
       .then(r => r.text()).then(t => console.log(t))"
 }
 
