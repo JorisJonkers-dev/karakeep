@@ -1,5 +1,18 @@
 # Changelog
 
+## [1.1.10](https://github.com/JorisJonkers-dev/karakeep/compare/v1.1.9...v1.1.10) (2026-12-30)
+
+
+### Bug Fixes
+
+* **ci:** cancel superseded runs and skip label events ([#47](https://github.com/JorisJonkers-dev/karakeep/issues/47)) ([51f35b8](https://github.com/JorisJonkers-dev/karakeep/commit/51f35b82206e10c9f3ecaa5bfa4e15df1b2b3ff6))
+* **deps:** update getmeili/meilisearch docker tag to v1.57.0 ([#52](https://github.com/JorisJonkers-dev/karakeep/issues/52)) ([8dac630](https://github.com/JorisJonkers-dev/karakeep/commit/8dac63053c285836fcda53b1189286f95422a6c4))
+* **deps:** update getmeili/meilisearch docker tag to v1.58.0 ([#56](https://github.com/JorisJonkers-dev/karakeep/issues/56)) ([6afe180](https://github.com/JorisJonkers-dev/karakeep/commit/6afe180eac0de91685a7bc330a0182047694d72f))
+* **deps:** update getmeili/meilisearch docker tag to v1.59.0 ([#58](https://github.com/JorisJonkers-dev/karakeep/issues/58)) ([bce5696](https://github.com/JorisJonkers-dev/karakeep/commit/bce5696e60c68cc6b83941ba622fb870b0063a87))
+* **deps:** update ghcr.io/karakeep-app/karakeep-chrome:release docker digest to 5c6a96e ([#68](https://github.com/JorisJonkers-dev/karakeep/issues/68)) ([9b4c175](https://github.com/JorisJonkers-dev/karakeep/commit/9b4c175cc9a0e00eb266ffbea46020a82a4fb3e8))
+* **deps:** update ghcr.io/karakeep-app/karakeep-chrome:release docker digest to c3c6c4c ([#59](https://github.com/JorisJonkers-dev/karakeep/issues/59)) ([568ab6a](https://github.com/JorisJonkers-dev/karakeep/commit/568ab6a07d8066f3039f2cb0379d6132341ffa53))
+* **deps:** update minor and patch dependencies ([#63](https://github.com/JorisJonkers-dev/karakeep/issues/63)) ([f22fd0d](https://github.com/JorisJonkers-dev/karakeep/commit/f22fd0d6f987fbbd351ea1e4396df6476bc8226f))
+
 ## [1.1.9](https://github.com/JorisJonkers-dev/karakeep/compare/v1.1.8...v1.1.9) (2026-11-17)
 
 
